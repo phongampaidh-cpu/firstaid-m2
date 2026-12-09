@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>ใบงาน ปฐมพยาบาลเบื้องต้น | ลูกเสือ-เนตรนารี ม.2</title>
+<meta name="theme-color" content="#ffb3c6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#ff8fab; --pink-l:#ffe5ec; --mint:#6fd6b5; --mint-l:#dcfff3;
+    --sky:#7cc4ff; --sky-l:#e3f3ff; --sun:#ffd166; --sun-l:#fff6d9;
+    --red:#ff6b6b; --red-l:#ffe3e3; --ink:#3d3555; --soft:#7a7290;
+    --card:#ffffff; --radius:22px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Mali',system-ui,sans-serif;color:var(--ink);min-height:100vh;
+    background:
+      radial-gradient(circle at 10% 10%,#fff0f5 0 80px,transparent 81px),
+      radial-gradient(circle at 90% 25%,#e8f6ff 0 60px,transparent 61px),
+      radial-gradient(circle at 15% 85%,#fff8e0 0 70px,transparent 71px),
+      linear-gradient(160deg,#fff4f8 0%,#f0f8ff 55%,#f2fff9 100%);
+    background-attachment:fixed;
+  }
+  .wrap{max-width:480px;margin:0 auto;padding:16px 16px 110px}
+  .screen{display:none;animation:pop .35s ease}
+  .screen.active{display:block}
+  @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+
+  /* header */
+  .topbar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .badge{background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;box-shadow:0 3px 0 #f1d6e0}
+  .progress{flex:1;height:14px;background:#fff;border-radius:999px;overflow:hidden;box-shadow:inset 0 0 0 2px #ffd6e2}
+  .progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--sun));border-radius:999px;transition:width .4s}
+
+  .card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:0 6px 0 #f3dbe5,0 10px 30px rgba(255,143,171,.15);margin-bottom:16px}
+  h1{font-size:26px;margin:6px 0 4px;line-height:1.3;text-align:center}
+  h2{font-size:20px;margin:0 0 6px;line-height:1.4}
+  p{line-height:1.6;margin:6px 0}
+  .muted{color:var(--soft);font-size:14px}
+  .center{text-align:center}
+
+  .hero{font-size:72px;text-align:center;line-height:1;margin-top:6px;animation:bob 2.4s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+  .chip-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+  .tag{font-size:13px;padding:4px 10px;border-radius:999px;font-weight:600}
+  .t1{background:var(--pink-l);color:#d6336c}.t2{background:var(--mint-l);color:#0b8a63}
+  .t3{background:var(--sky-l);color:#1c6fb8}.t4{background:var(--sun-l);color:#a67700}
+
+  label{display:block;font-weight:600;margin:12px 0 6px;font-size:15px}
+  input,textarea,select{
+    width:100%;font-family:inherit;font-size:17px;padding:12px 14px;border-radius:16px;
+    border:2.5px solid #ffd6e2;background:#fffafc;color:var(--ink);outline:none;
+  }
+  input:focus,textarea:focus,select:focus{border-color:var(--pink);background:#fff}
+  .row{display:flex;gap:10px}.row>div{flex:1}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .seg button{font-family:inherit;font-size:15px;font-weight:600;padding:10px 4px;border-radius:16px;border:2.5px solid #eee4f3;background:#fff;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 3px 0 #eee4f3}
+  .seg button span{font-size:26px;line-height:1.1}
+  .seg button.on{border-color:var(--pink);background:var(--pink-l);box-shadow:0 3px 0 #ffc2d4}
+  .member{background:#fffafc;border:2px solid #ffe5ec;border-radius:18px;padding:4px 12px 12px;margin-top:12px}
+  .member .mh{font-weight:700;color:#d6336c;margin-top:8px;font-size:15px}
+  .member .row>div:first-child{flex:3}.member .row>div:last-child{flex:1.3}
+  .member label{margin:6px 0 4px;font-size:14px}
+  .send-status{border-radius:16px;padding:12px 14px;margin-top:14px;font-size:15px;line-height:1.5;display:none;text-align:center}
+  .send-status.show{display:block}
+  .send-status.ok{background:var(--mint-l);border:2px solid var(--mint)}
+  .send-status.err{background:var(--red-l);border:2px solid var(--red)}
+  .send-status.wait{background:var(--sky-l);border:2px solid var(--sky)}
+
+  /* buttons */
+  .btn{
+    display:block;width:100%;border:none;font-family:inherit;font-size:19px;font-weight:700;
+    padding:15px;border-radius:18px;cursor:pointer;color:#fff;background:var(--pink);
+    box-shadow:0 5px 0 #e0607f;transition:transform .08s,box-shadow .08s;
+  }
+  .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #e0607f}
+  .btn:disabled{background:#d9d3e3;box-shadow:0 5px 0 #bdb5cb;cursor:not-allowed}
+  .btn.mint{background:var(--mint);box-shadow:0 5px 0 #3fae8b}
+  .btn.ghost{background:#fff;color:var(--ink);box-shadow:0 5px 0 #e8dfee;border:2px solid #efe6f4}
+  .bottom{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));
+    background:linear-gradient(transparent,rgba(255,255,255,.95) 30%)}
+  .bottom .inner{max-width:480px;margin:0 auto}
+
+  /* question */
+  .q-type{display:inline-block;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+  .q-emoji{font-size:58px;text-align:center;margin:4px 0 8px}
+  .q-text{font-size:19px;font-weight:600;line-height:1.55}
+  .opts{display:grid;gap:10px;margin-top:14px}
+  .opt{
+    text-align:left;font-family:inherit;font-size:16px;line-height:1.5;padding:14px 16px;border-radius:18px;
+    background:#fff;border:2.5px solid #eee4f3;color:var(--ink);cursor:pointer;display:flex;gap:10px;align-items:flex-start;
+    box-shadow:0 3px 0 #eee4f3;transition:transform .1s;
+  }
+  .opt .k{flex:0 0 30px;height:30px;border-radius:50%;background:var(--sky-l);color:#1c6fb8;display:grid;place-items:center;font-weight:700}
+  .opt:active{transform:scale(.98)}
+  .opt.sel{border-color:var(--sky);background:var(--sky-l)}
+  .opt.correct{border-color:var(--mint);background:var(--mint-l);box-shadow:0 3px 0 #9fe6cf}
+  .opt.correct .k{background:var(--mint);color:#fff}
+  .opt.wrong{border-color:var(--red);background:var(--red-l);box-shadow:0 3px 0 #ffb3b3}
+  .opt.wrong .k{background:var(--red);color:#fff}
+  .opt[disabled]{cursor:default}
+
+  .tf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .tf .opt{flex-direction:column;align-items:center;text-align:center;font-size:18px;font-weight:700;padding:18px 10px}
+  .tf .opt span.big{font-size:42px;line-height:1}
+
+  /* ordering */
+  .slots{display:grid;gap:8px;margin:14px 0}
+  .slot{min-height:52px;border-radius:16px;border:2.5px dashed #ffc2d4;display:flex;align-items:center;gap:10px;padding:8px 12px;background:#fffafc;font-size:15px;cursor:pointer}
+  .slot .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--pink-l);color:#d6336c;display:grid;place-items:center;font-weight:700}
+  .slot.filled{border-style:solid;border-color:var(--pink);background:#fff}
+  .slot.ok{border-color:var(--mint);background:var(--mint-l)}
+  .slot.no{border-color:var(--red);background:var(--red-l)}
+  .pool{display:flex;flex-wrap:wrap;gap:8px}
+  .pchip{font-family:inherit;font-size:15px;padding:10px 14px;border-radius:999px;border:2.5px solid #cfe8ff;background:var(--sky-l);color:var(--ink);cursor:pointer;box-shadow:0 3px 0 #b5dcff}
+  .pchip:active{transform:translateY(2px)}
+  .pchip.used{visibility:hidden}
+
+  /* feedback */
+  .fb{border-radius:18px;padding:14px 16px;margin-top:14px;font-size:15.5px;line-height:1.6;display:none;animation:pop .3s}
+  .fb.show{display:block}
+  .fb.good{background:var(--mint-l);border:2px solid var(--mint)}
+  .fb.bad{background:var(--sun-l);border:2px solid var(--sun)}
+  .fb b{font-size:17px}
+
+  /* result */
+  .cert{
+    background:#fff;border-radius:26px;padding:22px 18px;text-align:center;position:relative;
+    border:4px dashed var(--pink);box-shadow:0 8px 0 #f3dbe5;
+  }
+  .medal{font-size:70px;line-height:1}
+  .score{font-size:56px;font-weight:700;color:var(--pink);line-height:1.1;margin:6px 0}
+  .stars{font-size:30px;letter-spacing:4px}
+  .info{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;text-align:left;background:var(--sky-l);border-radius:16px;padding:12px 14px;margin:14px 0;font-size:15px}
+  .info b{color:#1c6fb8}
+  .sum{list-style:none;padding:0;margin:10px 0 0;text-align:left;font-size:14px}
+  .sum li{display:flex;gap:8px;padding:7px 0;border-bottom:1px dashed #eee}
+  .sum li:last-child{border:none}
+  .stamp{font-size:12px;color:var(--soft);margin-top:10px}
+  .note-box{background:var(--sun-l);border-radius:14px;padding:10px 12px;text-align:left;font-size:14px;margin-top:10px;white-space:pre-wrap;word-break:break-word}
+
+  .tip{background:var(--sun-l);border-radius:16px;padding:12px 14px;font-size:14.5px;margin-top:12px}
+  .call{display:flex;align-items:center;gap:12px;background:var(--red-l);border-radius:16px;padding:12px 14px;margin-top:12px}
+  .call .num{font-size:28px;font-weight:700;color:#e03131}
+
+  .confetti{position:fixed;top:-40px;font-size:24px;pointer-events:none;z-index:99;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+  .shake{animation:shake .35s}
+  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== หน้าแรก ===== -->
+  <section id="s-start" class="screen active">
+    <div class="card center">
+      <div class="hero">🩹</div>
+      <h1>ภารกิจหน่วยพยาบาลน้อย</h1>
+      <p class="muted">ใบงานวิชาลูกเสือ-เนตรนารี ชั้น ม.2<br>เรื่อง <b>การปฐมพยาบาลเบื้องต้น</b></p>
+      <div class="chip-row">
+        <span class="tag t1">✅ ถูก/ผิด</span><span class="tag t2">🔤 เลือกตอบ</span>
+        <span class="tag t3">🔢 เรียงลำดับ</span><span class="tag t4">💭 แสดงความคิด</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📝 กรอกข้อมูลก่อนเริ่มนะ</h2>
+      <label for="room">ชั้น</label>
+      <select id="room">
+        <option value="">เลือกห้อง</option>
+      </select>
+      <label>ทำใบงานแบบไหน?</label>
+      <div class="seg" id="seg">
+        <button type="button" data-n="1" class="on"><span>🙋</span>คนเดียว</button>
+        <button type="button" data-n="2"><span>👫</span>คู่</button>
+        <button type="button" data-n="3"><span>🧑‍🤝‍🧑</span>3 คน</button>
+      </div>
+      <div id="members"></div>
+      <div class="tip">💡 มีทั้งหมด <b>14 ข้อ</b> ตอบแล้วจะเฉลยทันที<br>ทำเสร็จแล้วกด <b>"คัดลอกลิงก์ส่งครู 📋"</b> แล้วไปวางใน Padlet นะ</div>
+    </div>
+  </section>
+
+  <!-- ===== หน้าคำถาม ===== -->
+  <section id="s-quiz" class="screen">
+    <div class="topbar">
+      <span class="badge" id="qcount">1/14</span>
+      <div class="progress"><i id="bar"></i></div>
+      <span class="badge">⭐ <span id="live">0</span></span>
+    </div>
+    <div class="card" id="qcard"></div>
+  </section>
+
+  <!-- ===== หน้าผลลัพธ์ ===== -->
+  <section id="s-result" class="screen">
+    <div class="cert" id="cert"></div>
+    <div class="card" style="margin-top:16px">
+      <h2>🚑 จำไว้นะ!</h2>
+      <div class="call"><span style="font-size:34px">📞</span><div>เจ็บป่วยฉุกเฉิน โทร<div class="num">1669</div></div></div>
+      <p class="muted" style="margin-top:10px">ก่อนช่วยใคร ดูว่าที่เกิดเหตุปลอดภัยไหม แล้วรีบบอกครูหรือผู้ใหญ่ทุกครั้ง</p>
+    </div>
+  </section>
+
+</div>
+
+<div class="bottom"><div class="inner"><button class="btn" id="mainBtn">เริ่มภารกิจ 🚀</button></div></div>
+
+<script>
+/* ================= ตั้งค่าสำหรับครู ================= */
+// (ไม่บังคับ) วางลิงก์ Padlet ของครู จะมีปุ่มให้นักเรียนกดเปิด Padlet หลังคัดลอก
+const PADLET_URL = '';
+const ROOMS = 11; // จำนวนห้อง ม.2
+/* ==================================================== */
+const roomSel = document.getElementById('room');
+for(let i=1;i<=ROOMS;i++){const o=document.createElement('option');o.value=o.textContent='ม.2/'+i;roomSel.appendChild(o);}
+
+/* ---------- คลังคำถาม ----------
+   แต่ละครั้งสุ่มหยิบ: ถูก/ผิด 4 ข้อ + เลือกตอบ 7 ข้อ + เรียงลำดับ 2 ข้อ + แสดงความคิด 1 ข้อ = 14 ข้อ (คิดคะแนน 13)
+   topic = หัวข้อ ใช้กันไม่ให้สุ่มได้เรื่องเดียวกันซ้ำในชุดเดียว
+   id ห้ามเปลี่ยน เพราะลิงก์ที่นักเรียนส่งมาใช้ id อ้างอิงข้อ */
+const DRAW = {tf:4, mc:7, order:2, open:1};
+const BANK = [
+  /* ===== ถูก/ผิด ===== */
+  {id:'t1',type:'tf',topic:'nose',emoji:'👃🩸',text:'เมื่อเลือดกำเดาไหล ควร "เงยหน้าขึ้น" เพื่อให้เลือดหยุด',
+   ans:false,ex:'ควร <b>นั่งก้มหน้าเล็กน้อย</b> แล้วบีบปีกจมูกนาน 10 นาที หายใจทางปาก ถ้าเงยหน้า เลือดจะไหลลงคอ ทำให้สำลักหรืออาเจียนได้'},
+  {id:'t2',type:'tf',topic:'burn',emoji:'🔥💧',text:'ถูกน้ำร้อนลวกเล็กน้อย ให้เปิดน้ำสะอาดให้ไหลผ่านบริเวณแผลประมาณ 10–20 นาที',
+   ans:true,ex:'น้ำสะอาดที่ไหลผ่านช่วย <b>ลดความร้อนและลดปวด</b> ได้ดีที่สุด'},
+  {id:'t3',type:'tf',topic:'burn',emoji:'🪥🔥',text:'ทายาสีฟันหรือน้ำปลาบนแผลไฟไหม้ ช่วยให้แผลหายเร็ว',
+   ans:false,ex:'<b>ห้ามทา!</b> ยาสีฟัน น้ำปลา หรือยาหม่อง ทำให้แผลติดเชื้อและเก็บความร้อนไว้ ใช้น้ำสะอาดไหลผ่านดีที่สุด'},
+  {id:'t4',type:'tf',topic:'sprain',emoji:'🦶😣',text:'ข้อเท้าแพลง ควรนวดแรง ๆ และประคบร้อนทันที',
+   ans:false,ex:'ช่วง 24–48 ชั่วโมงแรกให้ <b>ประคบเย็น</b> ห้ามนวดและห้ามประคบร้อน เพราะจะทำให้บวมมากขึ้น'},
+  {id:'t5',type:'tf',topic:'call',emoji:'📞🚑',text:'เบอร์โทรแจ้งเหตุเจ็บป่วยฉุกเฉิน คือ 1669',
+   ans:true,ex:'จำไว้ให้ขึ้นใจ! <b>1669</b> คือสายด่วนการแพทย์ฉุกเฉิน โทรฟรีตลอด 24 ชั่วโมง'},
+  {id:'t6',type:'tf',topic:'cramp',emoji:'🦵⚡',text:'เป็นตะคริวที่น่อง ให้ค่อย ๆ เหยียดขาตรงแล้วดึงปลายเท้าเข้าหาตัว',
+   ans:true,ex:'การ <b>ยืดกล้ามเนื้อช้า ๆ</b> ช่วยให้ตะคริวคลายลง แล้วค่อยนวดเบา ๆ'},
+  {id:'t7',type:'tf',topic:'eye',emoji:'👁️💨',text:'ฝุ่นเข้าตา ควรขยี้ตาแรง ๆ ให้ฝุ่นออก',
+   ans:false,ex:'<b>ห้ามขยี้!</b> จะทำให้กระจกตาเป็นแผล ให้กะพริบตาถี่ ๆ หรือล้างตาด้วยน้ำสะอาด'},
+  {id:'t8',type:'tf',topic:'scrape',emoji:'🦵🩹',text:'แผลถลอก ควรล้างด้วยน้ำสะอาดให้ดินและสิ่งสกปรกออกก่อน แล้วจึงใส่ยา',
+   ans:true,ex:'ต้อง <b>ล้างแผลให้สะอาดก่อน</b> ถ้ามีดินค้างในแผล เชื้อโรคจะทำให้แผลอักเสบได้'},
+  {id:'t9',type:'tf',topic:'heat',emoji:'☀️🥵',text:'เพื่อนเป็นลมแดดตอนฝึกกลางแจ้ง ควรพาเข้าที่ร่มและเช็ดตัวด้วยน้ำเย็น',
+   ans:true,ex:'พาเข้า <b>ที่ร่ม คลายเสื้อผ้า เช็ดตัวด้วยน้ำเย็น</b> ถ้าซึม สับสน หรือไม่รู้สึกตัว ให้รีบโทร 1669'},
+  {id:'t10',type:'tf',topic:'kit',emoji:'🎒➕',text:'กระเป๋าปฐมพยาบาลของหมู่ลูกเสือ ควรมีพลาสเตอร์ ผ้าก๊อซ ผ้ายืด และน้ำเกลือล้างแผล',
+   ans:true,ex:'ของพวกนี้คือ <b>ของจำเป็น</b> สำหรับแผลเล็ก ๆ น้อย ๆ ระหว่างเข้าค่าย'},
+
+  /* ===== เลือกตอบ ===== */
+  {id:'m1',type:'mc',topic:'safety',emoji:'⚠️👀',text:'ก่อนเข้าไปช่วยเหลือผู้บาดเจ็บ สิ่งแรกที่ต้องทำคืออะไร?',
+   opts:['วิ่งเข้าไปช่วยทันที','ดูว่าที่เกิดเหตุปลอดภัยสำหรับเราไหม','ถ่ายรูปลงโซเชียล','รอให้คนอื่นช่วยก่อน'],
+   ans:1,ex:'ต้อง <b>ดูความปลอดภัยก่อน</b> เช่น มีไฟฟ้ารั่ว รถวิ่ง หรือไฟไหม้หรือไม่ ถ้าเราบาดเจ็บด้วยจะช่วยใครไม่ได้เลย'},
+  {id:'m2',type:'mc',topic:'faint',emoji:'🧍‍♀️😵',text:'เพื่อนเป็นลมล้มลงกลางแถวตอนเข้าแถว ควรช่วยอย่างไร?',
+   opts:['ให้นั่งพิงกำแพงแล้วให้ดื่มน้ำทันที','ให้นอนราบ ยกขาสูง คลายเสื้อผ้า ไม่มุงดู','เขย่าตัวแรง ๆ ให้ตื่น','ใช้น้ำเย็นสาดหน้า'],
+   ans:1,ex:'ให้ <b>นอนราบ ยกขาสูง</b> เลือดจะไปเลี้ยงสมองได้ดี คลายเสื้อผ้าให้หลวม ไม่ยืนมุง <b>ห้ามให้ดื่มน้ำตอนยังไม่รู้สึกตัว</b> เพราะอาจสำลัก'},
+  {id:'m3',type:'mc',topic:'cut',emoji:'🔪☝️',text:'มีดบาดนิ้วตอนทำอาหารในค่าย มีเลือดออกเล็กน้อย ควรทำอย่างไร?',
+   opts:['ล้างแผลด้วยน้ำสะอาด กดห้ามเลือดด้วยผ้าสะอาด แล้วปิดพลาสเตอร์','โรยผงกาแฟบนแผล','ใช้ปากดูดเลือดออก','ปล่อยไว้ เดี๋ยวก็หาย'],
+   ans:0,ex:'<b>ล้าง → กด → ปิด</b> ล้างแผลด้วยน้ำสะอาด ใช้ผ้าสะอาดกดห้ามเลือด แล้วปิดแผลกันเชื้อโรค'},
+  {id:'m4',type:'mc',topic:'bee',emoji:'🐝💥',text:'ถูกผึ้งต่อยที่แขนตอนเดินป่า ควรทำอย่างไร?',
+   opts:['บีบแผลแรง ๆ ให้พิษออก','ขูดเหล็กในออก ล้างแผล แล้วประคบเย็น','ทายาสีฟัน','ประคบร้อนทันที'],
+   ans:1,ex:'ใช้ขอบบัตรแข็ง <b>ขูดเหล็กในออก</b> (ไม่บีบ) ล้างแผล ประคบเย็น ถ้า <b>หายใจลำบาก ตาบวม ผื่นขึ้นทั้งตัว</b> ต้องรีบไปโรงพยาบาล'},
+  {id:'m5',type:'mc',topic:'dog',emoji:'🐕🦷',text:'ถูกสุนัขกัดเป็นแผล สิ่งที่ควรทำคืออะไร?',
+   opts:['ล้างแผลด้วยน้ำสบู่และน้ำไหลนาน ๆ แล้วไปพบแพทย์','ทาเหล้าขาวแล้วนอนพัก','ใช้ผ้าพันแน่น ๆ ไม่ต้องล้าง','ไม่ต้องทำอะไรถ้าสุนัขดูไม่ดุ'],
+   ans:0,ex:'<b>ล้างด้วยสบู่และน้ำไหลนานประมาณ 15 นาที</b> แล้วไปพบแพทย์เพื่อรับวัคซีนป้องกันโรคพิษสุนัขบ้า'},
+  {id:'m6',type:'mc',topic:'snake',emoji:'🐍🌿',text:'เพื่อนถูกงูกัดที่ขาระหว่างเข้าค่าย ข้อใดถูกต้อง?',
+   opts:['ใช้มีดกรีดแผลแล้วดูดพิษออก','ใช้เชือกรัดเหนือแผลให้แน่นที่สุด','ให้อยู่นิ่ง ๆ ขยับขาให้น้อยที่สุด แล้วรีบนำส่งโรงพยาบาล','ให้วิ่งไปหาครูเร็ว ๆ'],
+   ans:2,ex:'ให้ <b>อยู่นิ่ง ๆ ใจเย็น</b> ขยับส่วนที่ถูกกัดให้น้อยที่สุด แล้ว <b>รีบไปโรงพยาบาล</b> ห้ามกรีด ห้ามดูด ห้ามขันชะเนาะแน่น ๆ และช่วยจำลักษณะงูไว้บอกหมอ'},
+  {id:'m7',type:'mc',topic:'choke',emoji:'🍖😮',text:'เพื่อนสำลักอาหาร แต่ยังไอและพูดได้ ควรทำอย่างไร?',
+   opts:['ใช้นิ้วล้วงคอทันที','ให้ดื่มน้ำเยอะ ๆ','บอกให้ไอแรง ๆ และอยู่ใกล้ ๆ คอยดูอาการ','ตบหลังแรง ๆ ทันที'],
+   ans:2,ex:'ถ้ายัง <b>ไอได้ พูดได้</b> แปลว่าทางเดินหายใจยังไม่ตัน ให้ไอแรง ๆ ไล่เศษอาหารออก ถ้า <b>พูดไม่ได้ หายใจไม่ออก</b> ต้องรีบเรียกผู้ใหญ่และโทร 1669 ทันที'},
+  {id:'m8',type:'mc',topic:'heat',emoji:'☀️😵‍💫',text:'ฝึกกลางแดดนาน ๆ แล้วเพื่อนปวดหัว ตัวร้อนจัด หน้าแดง ควรทำอย่างไรก่อน?',
+   opts:['ให้ฝึกต่อ เดี๋ยวก็หาย','พาเข้าที่ร่ม คลายเสื้อผ้า เช็ดตัวด้วยน้ำเย็น','ห่มผ้าหนา ๆ ให้เหงื่อออก','ให้ดื่มน้ำอัดลมเย็น ๆ'],
+   ans:1,ex:'อาการแบบนี้อาจเป็น <b>ลมแดด</b> ต้องลดความร้อนในร่างกายเร็วที่สุด ถ้าซึมหรือสับสนให้โทร 1669'},
+  {id:'m9',type:'mc',topic:'eye',emoji:'👁️🪲',text:'แมลงตัวเล็ก ๆ บินเข้าตาเพื่อน ควรทำอย่างไร?',
+   opts:['ขยี้ตาแรง ๆ','ใช้ไม้จิ้มฟันเขี่ยออก','กะพริบตาถี่ ๆ หรือล้างตาด้วยน้ำสะอาด','หยอดน้ำมะนาว'],
+   ans:2,ex:'ให้ <b>กะพริบตาหรือล้างด้วยน้ำสะอาด</b> ห้ามขยี้ห้ามเขี่ย ถ้ายังไม่ออกหรือเจ็บมากให้ไปพบแพทย์'},
+  {id:'m10',type:'mc',topic:'shock',emoji:'⚡🔌',text:'เห็นเพื่อนถูกไฟฟ้าดูด สิ่งที่ควรทำคืออะไร?',
+   opts:['รีบดึงตัวเพื่อนออกด้วยมือเปล่า','ตัดสวิตช์ไฟ หรือใช้ไม้แห้งเขี่ยสายไฟออก','สาดน้ำใส่','ตะโกนเรียกอย่างเดียว'],
+   ans:1,ex:'<b>ห้ามจับตัวด้วยมือเปล่า</b> เพราะไฟจะดูดเราด้วย ให้ตัดไฟก่อนหรือใช้วัสดุแห้งที่ไม่นำไฟฟ้า แล้วรีบเรียกผู้ใหญ่และโทร 1669'},
+  {id:'m11',type:'mc',topic:'bleed',emoji:'💪🩸',text:'เพื่อนถูกของมีคมบาดที่แขน เลือดออกมาก ควรทำอย่างไร?',
+   opts:['ใช้ผ้าสะอาดกดตรงแผลแรง ๆ ยกแขนให้สูง แล้วเรียกผู้ใหญ่','ล้างแผลนาน ๆ ก่อนจนเลือดหยุดเอง','โรยยาเส้นบนแผล','ปล่อยให้เลือดไหลออกมาก่อน'],
+   ans:0,ex:'เลือดออกมากต้อง <b>กดห้ามเลือดตรงแผลทันที</b> และยกให้สูงกว่าหัวใจ แล้วรีบบอกครูหรือโทร 1669'},
+  {id:'m12',type:'mc',topic:'cramp',emoji:'🏃‍♂️⚡',text:'วิ่งออกกำลังกายอยู่ แล้วเป็นตะคริวที่น่อง ควรทำอย่างไร?',
+   opts:['วิ่งต่อให้หายเอง','หยุดวิ่ง แล้วค่อย ๆ ยืดกล้ามเนื้อน่อง','ทุบน่องแรง ๆ','ประคบร้อนจัด ๆ ทันที'],
+   ans:1,ex:'<b>หยุดพักแล้วยืดกล้ามเนื้อ</b> ช้า ๆ เหยียดขาตรงแล้วดึงปลายเท้าเข้าหาตัว'},
+  {id:'m13',type:'mc',topic:'fire',emoji:'👕🔥',text:'ไฟติดเสื้อผ้าตอนรอบกองไฟ ควรทำอย่างไร?',
+   opts:['วิ่งหนีเร็ว ๆ','หยุด ล้มลง แล้วกลิ้งไปมา พร้อมเอามือปิดหน้า','โบกมือให้ไฟดับ','กระโดดไปมา'],
+   ans:1,ex:'จำว่า <b>"หยุด–ล้ม–กลิ้ง"</b> การวิ่งทำให้ไฟลุกแรงขึ้น การกลิ้งช่วยดับไฟ'},
+  {id:'m14',type:'mc',topic:'bone',emoji:'🦴😖',text:'เพื่อนตกต้นไม้ แขนบวมผิดรูป สงสัยว่ากระดูกหัก ควรทำอย่างไร?',
+   opts:['ดึงแขนให้ตรงเข้าที่','ให้ขยับแขนดูว่าหักจริงไหม','ไม่ขยับแขนส่วนนั้น ดามด้วยไม้หรือแผ่นแข็ง แล้วนำส่งโรงพยาบาล','นวดน้ำมันให้หายบวม'],
+   ans:2,ex:'<b>ห้ามดัด ห้ามนวด</b> ให้อยู่นิ่ง ดามไว้ไม่ให้ขยับ แล้วพาไปโรงพยาบาลหรือโทร 1669'},
+  {id:'m15',type:'mc',topic:'call',emoji:'📱🚑',text:'เมื่อโทร 1669 ข้อมูลใดสำคัญที่สุดที่ต้องบอก?',
+   opts:['ชื่อเล่นของเรา','เกิดอะไรขึ้น ที่ไหน ผู้บาดเจ็บมีอาการอย่างไร','วันเกิดของผู้บาดเจ็บ','ชื่อโรงเรียนอย่างเดียว'],
+   ans:1,ex:'ต้องบอก <b>เหตุการณ์ สถานที่ อาการ จำนวนผู้บาดเจ็บ และเบอร์ติดต่อกลับ</b> แล้วอย่าวางสายก่อนเจ้าหน้าที่บอก'},
+
+  /* ===== เรียงลำดับ ===== */
+  {id:'o1',type:'order',topic:'nose',emoji:'👃🩸',text:'เรียงขั้นตอนช่วยเพื่อนที่ <b>เลือดกำเดาไหล</b> ให้ถูกต้อง',
+   steps:['ให้นั่งลง ก้มหน้าเล็กน้อย','บีบปีกจมูกทั้งสองข้าง','หายใจทางปาก บีบไว้ประมาณ 10 นาที','ประคบเย็นที่สันจมูก'],
+   ex:'นั่ง ก้มหน้า → บีบปีกจมูก → หายใจทางปาก 10 นาที → ประคบเย็น ถ้าเลือดไม่หยุดเกิน 20 นาที ให้ไปพบแพทย์'},
+  {id:'o2',type:'order',topic:'sprain',emoji:'🦶🧊',text:'เรียงขั้นตอนช่วยเพื่อนที่ <b>ข้อเท้าแพลง</b> ให้ถูกต้อง',
+   steps:['หยุดพัก ไม่ใช้เท้าข้างนั้น','ประคบเย็นด้วยน้ำแข็งห่อผ้า','พันด้วยผ้ายืดพอกระชับ','ยกเท้าให้สูงกว่าระดับหัวใจ'],
+   ex:'จำง่าย ๆ ว่า <b>"พัก–เย็น–พัน–ยก"</b> ช่วยลดปวดและลดบวมได้ดี'},
+  {id:'o3',type:'order',topic:'scrape',emoji:'🦵🩹',text:'เรียงขั้นตอนทำแผล <b>ถลอก</b> ให้ถูกต้อง',
+   steps:['ล้างมือของเราให้สะอาด','ล้างแผลด้วยน้ำสะอาดให้ดินออก','ทายาใส่แผล','ปิดแผลด้วยผ้าก๊อซหรือพลาสเตอร์'],
+   ex:'มือเราต้อง <b>สะอาดก่อน</b> แล้วล้างแผล → ทายา → ปิดแผล เชื้อโรคจะได้ไม่เข้าแผล'},
+  {id:'o4',type:'order',topic:'call',emoji:'📞🚑',text:'เรียงขั้นตอน <b>ขอความช่วยเหลือฉุกเฉิน</b> ให้ถูกต้อง',
+   steps:['ตั้งสติ ดูความปลอดภัยของที่เกิดเหตุ','โทร 1669','บอกเหตุการณ์ สถานที่ และอาการผู้บาดเจ็บ','ทำตามคำแนะนำ ไม่วางสายก่อนเจ้าหน้าที่บอก'],
+   ex:'ตั้งสติ → โทร → บอกข้อมูลให้ครบ → ฟังคำแนะนำ เจ้าหน้าที่จะมาถึงได้เร็วและช่วยได้ถูกต้อง'},
+
+  /* ===== แสดงความคิด (ไม่คิดคะแนน) ===== */
+  {id:'p1',type:'open',emoji:'🏕️💭',text:'ถ้าตอนเข้าค่ายลูกเสือ มีเพื่อนหกล้มเข่าถลอกมีเลือดออก เธอจะช่วยเพื่อนอย่างไรบ้าง? (เขียนสั้น ๆ ก็ได้)',
+   ex:'ขอบคุณที่แบ่งปันความคิดนะ 💖 ลูกเสือ-เนตรนารีที่ดีต้อง <b>มีน้ำใจช่วยเหลือผู้อื่น</b> เสมอ'},
+  {id:'p2',type:'open',emoji:'🎒💭',text:'ถ้าเธอเป็นนายหมู่ ต้องเตรียมกระเป๋าปฐมพยาบาลไปเข้าค่าย จะใส่อะไรบ้าง เพราะอะไร?',
+   ex:'ขอบคุณที่แบ่งปันความคิดนะ 💖 การ <b>เตรียมพร้อม</b> คือคติพจน์ของลูกเสือเลย!'},
+  {id:'p3',type:'open',emoji:'🤝💭',text:'เธอเคยช่วยปฐมพยาบาลใคร หรือเคยมีคนช่วยเธอไหม? เล่าให้ครูฟังหน่อย',
+   ex:'ขอบคุณที่เล่าให้ครูฟังนะ 💖 ทุกการช่วยเหลือเล็ก ๆ มีความหมายเสมอ'}
+];
+const BY_ID = Object.fromEntries(BANK.map(q=>[q.id,q]));
+const TOTAL_SCORED = DRAW.tf + DRAW.mc + DRAW.order;
+let Q = [];
+
+// สุ่มหยิบข้อจากคลัง ไม่ให้หัวข้อซ้ำกัน แล้วสลับลำดับ (ข้อแสดงความคิดอยู่ท้ายเสมอ)
+function drawQuestions(){
+  const used=new Set(), picked=[];
+  ['order','mc','tf'].forEach(type=>{
+    const pool=shuffle(BANK.filter(q=>q.type===type));
+    const fresh=pool.filter(q=>!used.has(q.topic)), rest=pool.filter(q=>used.has(q.topic));
+    [...fresh,...rest].slice(0,DRAW[type]).forEach(q=>{picked.push(q); used.add(q.topic);});
+  });
+  const open=shuffle(BANK.filter(q=>q.type==='open')).slice(0,DRAW.open);
+  Q=[...shuffle(picked),...open];
+}
+
+/* ---------- state ---------- */
+let idx=0, score=0, answered=false, results=[], student={}, orderPick=[], openText='';
+const $=s=>document.querySelector(s);
+const btn=$('#mainBtn');
+let mode='start';
+
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------- start: คนเดียว / คู่ / 3 คน ---------- */
+let groupN=1;
+const MODE_NAME={1:'เดี่ยว',2:'คู่',3:'กลุ่ม 3 คน'};
+function readMembers(){
+  return [...document.querySelectorAll('.member')].map(m=>({
+    name:m.querySelector('.m-name').value.trim(), no:m.querySelector('.m-no').value.trim()
+  }));
+}
+function drawMembers(){
+  const old=readMembers();
+  $('#members').innerHTML=Array.from({length:groupN},(_,i)=>`
+    <div class="member">
+      ${groupN>1?`<div class="mh">คนที่ ${i+1}</div>`:''}
+      <div class="row">
+        <div><label>ชื่อ-นามสกุล</label><input class="m-name" placeholder="เช่น ด.ช.ใจดี รักเพื่อน" value="${(old[i]?.name||'').replace(/"/g,'&quot;')}"></div>
+        <div><label>เลขที่</label><input class="m-no" type="number" inputmode="numeric" min="1" max="60" placeholder="12" value="${old[i]?.no||''}"></div>
+      </div>
+    </div>`).join('');
+  checkStart();
+}
+function checkStart(){
+  if(mode!=='start') return;
+  const ms=readMembers();
+  btn.disabled=!($('#room').value && ms.length && ms.every(m=>m.name&&m.no));
+}
+document.querySelectorAll('#seg button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#seg button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); groupN=+b.dataset.n; drawMembers();
+}));
+$('#s-start').addEventListener('input',checkStart);
+drawMembers();
+
+btn.addEventListener('click',()=>{
+  if(mode==='start'){
+    student={room:$('#room').value, members:readMembers(), mode:MODE_NAME[groupN]};
+    mode='quiz'; drawQuestions(); show('#s-quiz'); render();
+  }else if(mode==='quiz'){
+    if(!answered){ submitCurrent(); }
+    else{ idx++; if(idx<Q.length) render(); else finish(); }
+  }else if(mode==='result'){
+    copyLink();
+  }
+});
+
+/* ---------- คัดลอกลิงก์ผลงาน (ส่งใน Padlet) ---------- */
+function enc(o){const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.forEach(c=>s+=String.fromCharCode(c));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function dec(s){s=s.replace(/-/g,'+').replace(/_/g,'/');const bin=atob(s);return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))));}
+let resultData=null, resultLink='';
+function setStatus(cls,html){const s=$('#sendStatus'); s.className='send-status show '+cls; s.innerHTML=html;}
+function copyText(t){
+  if(navigator.clipboard && window.isSecureContext){ return navigator.clipboard.writeText(t).then(()=>true).catch(()=>fallbackCopy(t)); }
+  return Promise.resolve(fallbackCopy(t));
+}
+function fallbackCopy(t){
+  const ta=document.createElement('textarea'); ta.value=t; ta.setAttribute('readonly','');
+  ta.style.cssText='position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(ta);
+  ta.select(); ta.setSelectionRange(0,t.length);
+  let ok=false; try{ok=document.execCommand('copy');}catch(e){} ta.remove(); return ok;
+}
+function copyLink(){
+  const d=resultData;
+  const msg=`📋 ใบงานปฐมพยาบาล | ${d.r}\n👤 ${d.s.map(m=>'เลขที่ '+m[1]+' '+m[0]).join(', ')}\n⭐ คะแนน ${d.sc}/${d.t}\n🔗 ${resultLink}`;
+  copyText(msg).then(ok=>{
+    if(ok){
+      setStatus('ok',`✅ <b>คัดลอกแล้ว!</b><br>ไปที่ Padlet ของครู → กด <b>＋</b> → กดค้างในช่องข้อความแล้วเลือก <b>วาง</b> → กด <b>โพสต์</b>
+        ${PADLET_URL?`<a class="btn" style="margin-top:10px;text-decoration:none" href="${PADLET_URL}" target="_blank" rel="noopener">เปิด Padlet ของครู 📌</a>`:''}`);
+      btn.textContent='คัดลอกอีกครั้ง 📋'; burst(12);
+    }else{
+      setStatus('err',`กดค้างที่ลิงก์ด้านล่าง แล้วเลือก <b>คัดลอก</b> นะ<br><input readonly value="${resultLink}" onclick="this.select()" style="margin-top:8px;font-size:13px">`);
+    }
+  });
+}
+
+/* ---------- render question ---------- */
+const TYPE_LABEL={tf:['✅ ถูกหรือผิด','t1'],mc:['🔤 เลือกคำตอบ','t2'],order:['🔢 เรียงลำดับ','t3'],open:['💭 แสดงความคิด (ไม่คิดคะแนน)','t4']};
+
+function render(){
+  answered=false; orderPick=[]; openText='';
+  const q=Q[idx];
+  $('#qcount').textContent=(idx+1)+'/'+Q.length;
+  $('#bar').style.width=(idx/Q.length*100)+'%';
+  $('#live').textContent=score;
+  const [lbl,cls]=TYPE_LABEL[q.type];
+  let h=`<span class="q-type tag ${cls}">${lbl}</span>
+         <div class="q-emoji">${q.emoji}</div>
+         <div class="q-text">${q.text}</div>`;
+
+  if(q.type==='tf'){
+    h+=`<div class="tf">
+          <button class="opt" data-v="true"><span class="big">⭕</span>ถูก</button>
+          <button class="opt" data-v="false"><span class="big">❌</span>ผิด</button>
+        </div>`;
+  }else if(q.type==='mc'){
+    q._order = shuffle(q.opts.map((_,i)=>i));
+    h+=`<div class="opts">`+q._order.map((oi,k)=>`<button class="opt" data-v="${oi}"><span class="k">${'กขคง'[k]}</span><span>${q.opts[oi]}</span></button>`).join('')+`</div>`;
+  }else if(q.type==='order'){
+    q._pool = shuffle(q.steps.map((_,i)=>i));
+    h+=`<p class="muted" style="margin-top:10px">แตะข้อความด้านล่างตามลำดับ (แตะช่องเพื่อเอาออก)</p>
+        <div class="slots" id="slots"></div><div class="pool" id="pool"></div>`;
+  }else if(q.type==='open'){
+    h+=`<textarea id="openAns" rows="4" maxlength="500" style="margin-top:14px" placeholder="พิมพ์คำตอบของเธอที่นี่..."></textarea>`;
+  }
+  h+=`<div class="fb" id="fb"></div>`;
+  $('#qcard').innerHTML=h;
+  $('#qcard').classList.remove('shake');
+
+  if(q.type==='tf'||q.type==='mc'){
+    btn.textContent='เลือกคำตอบก่อนนะ 👆'; btn.disabled=true;
+    document.querySelectorAll('#qcard .opt').forEach(b=>b.addEventListener('click',()=>{
+      if(answered) return;
+      document.querySelectorAll('#qcard .opt').forEach(x=>x.classList.remove('sel'));
+      b.classList.add('sel'); btn.disabled=false; btn.textContent='ตรวจคำตอบ ✨';
+    }));
+  }else if(q.type==='order'){
+    drawOrder(); btn.textContent='เรียงให้ครบก่อนนะ 🔢'; btn.disabled=true;
+  }else{
+    btn.textContent='ส่งคำตอบ 💌'; btn.disabled=true;
+    $('#openAns').addEventListener('input',e=>{openText=e.target.value; btn.disabled=!openText.trim();});
+  }
+}
+
+function drawOrder(){
+  const q=Q[idx];
+  $('#slots').innerHTML=q.steps.map((_,i)=>{
+    const p=orderPick[i];
+    return `<div class="slot ${p!==undefined?'filled':''}" data-i="${i}"><span class="n">${i+1}</span><span>${p!==undefined?q.steps[p]:''}</span></div>`;
+  }).join('');
+  $('#pool').innerHTML=q._pool.map(si=>`<button class="pchip ${orderPick.includes(si)?'used':''}" data-s="${si}">${q.steps[si]}</button>`).join('');
+  if(answered) return;
+  document.querySelectorAll('#pool .pchip').forEach(c=>c.addEventListener('click',()=>{
+    const s=+c.dataset.s; if(orderPick.includes(s)) return;
+    orderPick.push(s); drawOrder(); updateOrderBtn();
+  }));
+  document.querySelectorAll('#slots .slot').forEach(sl=>sl.addEventListener('click',()=>{
+    const i=+sl.dataset.i; if(orderPick[i]===undefined) return;
+    orderPick.splice(i,1); drawOrder(); updateOrderBtn();
+  }));
+}
+function updateOrderBtn(){
+  const full=orderPick.length===Q[idx].steps.length;
+  btn.disabled=!full; btn.textContent=full?'ตรวจคำตอบ ✨':'เรียงให้ครบก่อนนะ 🔢';
+}
+
+/* ---------- check ---------- */
+const PRAISE=['เก่งมาก! 🎉','ถูกต้อง! 🌟','สุดยอด! 💯','เยี่ยมไปเลย! 🥳','หน่วยพยาบาลตัวจริง! 🩺'];
+const ENCOURAGE=['ไม่เป็นไรนะ มาดูเฉลยกัน 💪','เกือบแล้ว! จำไว้ใช้คราวหน้านะ 🌈','สู้ ๆ นะ ข้อต่อไปทำได้แน่ 😊'];
+
+function submitCurrent(){
+  const q=Q[idx]; let ok=false, given='';
+  if(q.type==='tf'||q.type==='mc'){
+    const sel=document.querySelector('#qcard .opt.sel'); if(!sel) return;
+    const v=sel.dataset.v;
+    document.querySelectorAll('#qcard .opt').forEach(b=>{b.disabled=true;b.classList.remove('sel');});
+    if(q.type==='tf'){
+      ok=(v==='true')===q.ans; given=v==='true'?'ถูก':'ผิด';
+      document.querySelector(`#qcard .opt[data-v="${q.ans}"]`).classList.add('correct');
+    }else{
+      ok=+v===q.ans; given=q.opts[+v];
+      document.querySelector(`#qcard .opt[data-v="${q.ans}"]`).classList.add('correct');
+    }
+    if(!ok) sel.classList.add('wrong');
+  }else if(q.type==='order'){
+    ok=orderPick.every((s,i)=>s===i);
+    answered=true; drawOrder();
+    document.querySelectorAll('#slots .slot').forEach((sl,i)=>sl.classList.add(orderPick[i]===i?'ok':'no'));
+    given=orderPick.map(s=>s+1).join('-');
+  }else{
+    given=openText.trim(); $('#openAns').disabled=true;
+  }
+  answered=true;
+  const fb=$('#fb');
+  if(q.type==='open'){
+    fb.className='fb show good'; fb.innerHTML=q.ex;
+    results.push({q,open:true,given});
+  }else{
+    if(ok){score++; burst(10);}
+    else $('#qcard').classList.add('shake');
+    const head = ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]:ENCOURAGE[Math.floor(Math.random()*ENCOURAGE.length)];
+    fb.className='fb show '+(ok?'good':'bad');
+    fb.innerHTML=`<b>${head}</b><br>${q.ex}`;
+    results.push({q,ok,given});
+  }
+  $('#live').textContent=score;
+  btn.disabled=false;
+  btn.textContent= idx===Q.length-1 ? 'ดูผลคะแนน 🏅' : 'ข้อต่อไป ➜';
+  setTimeout(()=>fb.scrollIntoView({behavior:'smooth',block:'nearest'}),120);
+}
+
+/* ---------- finish ---------- */
+function finish(){
+  mode='result'; $('#bar').style.width='100%';
+  const ts=new Date().toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'});
+  resultData={
+    r:student.room, m:student.mode, s:student.members.map(m=>[m.name,m.no]),
+    sc:score, t:TOTAL_SCORED,
+    q:results.filter(r=>!r.open).map(r=>r.q.id).join(','),
+    w:results.filter(r=>!r.open).map(r=>r.ok?1:0).join(''),
+    oq:(results.find(r=>r.open)||{q:{}}).q.id||'',
+    o:((results.find(r=>r.open)||{}).given||'').slice(0,500), ts
+  };
+  resultLink=location.origin+location.pathname+'#r='+enc(resultData);
+  renderCert(resultData,false);
+  show('#s-result');
+  btn.disabled=false; btn.textContent='คัดลอกลิงก์ส่งครู 📋'; btn.className='btn mint';
+  burst(score/TOTAL_SCORED>=0.6?40:18);
+}
+
+function renderCert(d,teacher){
+  const pct=d.sc/d.t;
+  let medal,title,stars;
+  if(pct>=0.85){medal='🥇';title='หน่วยพยาบาลระดับทอง!';stars='⭐⭐⭐';}
+  else if(pct>=0.6){medal='🥈';title='หน่วยพยาบาลระดับเงิน!';stars='⭐⭐';}
+  else {medal='🥉';title='หน่วยพยาบาลฝึกหัด สู้ ๆ!';stars='⭐';}
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  // เรียงตามลำดับในคลัง เพื่อให้ครูดูง่ายและเหมือนกันทุกคน
+  const items=d.q.split(',').map((id,i)=>({q:BY_ID[id],ok:d.w[i]==='1'})).filter(x=>x.q).sort((a,b)=>BANK.indexOf(a.q)-BANK.indexOf(b.q));
+  const shortQ=q=>{const t=q.text.replace(/<[^>]+>/g,'');return t.slice(0,46)+(t.length>46?'…':'');};
+  $('#cert').innerHTML=`
+    ${teacher?'<div class="tag t3" style="display:inline-block;margin-bottom:8px">👩‍🏫 ผลงานนักเรียน</div>':''}
+    <div class="medal">${medal}</div>
+    <h2 style="margin-top:8px">${title}</h2>
+    <div class="stars">${stars}</div>
+    <div class="score">${d.sc}<span style="font-size:26px;color:var(--soft)">/${d.t}</span></div>
+    <div class="info">
+      <b>ชั้น</b><span>${esc(d.r)} (ทำแบบ${esc(d.m)})</span>
+      ${d.s.map((m,i)=>`<b>${d.s.length>1?'คนที่ '+(i+1):'ชื่อ'}</b><span>${esc(m[0])} เลขที่ ${esc(m[1])}</span>`).join('')}
+      <b>เรื่อง</b><span>การปฐมพยาบาลเบื้องต้น</span>
+    </div>
+    <ul class="sum">${items.map(x=>`<li><span>${x.ok?'✅':'❌'}</span><span>${shortQ(x.q)}</span></li>`).join('')}</ul>
+    ${d.o?`<div class="note-box">💭 <b>${BY_ID[d.oq]?esc(BY_ID[d.oq].text):'ความคิดของฉัน'}</b>\n\n${esc(d.o)}</div>`:''}
+    <div class="send-status" id="sendStatus"></div>
+    <div class="stamp">ทำเสร็จเมื่อ ${esc(d.ts)}</div>
+    ${teacher?'':`<button class="btn ghost" style="margin-top:12px;font-size:15px;padding:10px" onclick="if(confirm('ต้องการทำใบงานใหม่อีกครั้งใช่ไหม?'))location.reload()">ทำใหม่อีกครั้ง 🔄</button>`}`;
+}
+
+/* ---------- เปิดจากลิงก์ที่นักเรียนส่ง = มุมมองครู ---------- */
+if(location.hash.startsWith('#r=')){
+  try{
+    const d=dec(location.hash.slice(3));
+    mode='teacher'; renderCert(d,true); show('#s-result');
+    document.querySelector('.bottom').style.display='none';
+    document.title='ผลงาน '+d.r+' | ปฐมพยาบาลเบื้องต้น';
+  }catch(e){ history.replaceState(null,'',location.pathname); }
+}
+
+/* ---------- confetti ---------- */
+function burst(n){
+  const em=['🎉','⭐','💖','🩹','✨','🌈','💛'];
+  for(let i=0;i<n;i++){
+    const s=document.createElement('span'); s.className='confetti';
+    s.textContent=em[Math.floor(Math.random()*em.length)];
+    s.style.left=Math.random()*100+'vw';
+    s.style.animationDuration=(1.6+Math.random()*1.6)+'s';
+    s.style.animationDelay=(Math.random()*0.4)+'s';
+    document.body.appendChild(s); setTimeout(()=>s.remove(),3800);
+  }
+}
+</script>
+</body>
+</html>
